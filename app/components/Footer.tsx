@@ -1,12 +1,10 @@
 // components/Footer.tsx
 "use client";
 
-import React, { useState } from "react";
 import Link from "next/link";
 import { useGeo } from "@/app/context/GeoContext";
 
 export default function Footer() {
-  const [showPhone, setShowPhone] = useState(false);
   const { userCity, isWithinRange } = useGeo();
 
   return (
@@ -14,42 +12,40 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-12 text-gray-400">
         {/* Column 1: CONTACT INFO */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <h4 className="text-[#ffb800] font-bold mb-4 uppercase tracking-wider">Kontakt</h4>
+          <h2 className="text-[#ffb800] font-bold mb-4 uppercase tracking-wider">Kontakt</h2>
           <p className="mb-1 font-semibold text-white">Technik-Serwisu</p>
           <p className="mb-2">Stargard, Polska</p>
-          <p
-            className="text-white hover:text-[#ffb800] transition-colors cursor-pointer"
-            onClick={() => setShowPhone(true)}
-            onMouseEnter={() => setShowPhone(true)}
-          >
-            {showPhone ? (
-              <a href="tel:+48509820956" className="hover:underline font-bold text-[#ffb800]">
-                tel: +48 509 820 956
-              </a>
-            ) : (
-              "tel: +48 XXX XXX XXX"
-            )}
+          <p className="mb-3 text-sm text-gray-400">
+            <span className="font-semibold text-white">Pon–Sob: 08:00–20:00</span>
+            <br />
+            Dojazdy mobilne i odbiór sprzętu również po standardowych godzinach pracy.
           </p>
+          <a
+            href="tel:+48509820956"
+            className="inline-flex min-h-11 items-center font-bold text-white transition-colors hover:text-[#ffb800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            Zadzwoń: +48 509 820 956
+          </a>
         </div>
 
         {/* Column 2: QUICK LINKS & SOCIALS */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <h4 className="text-[#ffb800] font-bold mb-4 uppercase tracking-wider">Szybki Kontakt</h4>
+          <h2 className="text-[#ffb800] font-bold mb-4 uppercase tracking-wider">Szybki Kontakt</h2>
           <ul className="space-y-2 w-full flex flex-col items-center md:items-start">
             <li>
-              <Link href="/#oferta" className="hover:text-white transition-colors">
+              <Link href="/#oferta" className="inline-flex min-h-11 items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
                 Zakres usług i ścieżki
               </Link>
             </li>
             <li>
-              <Link href="/#wysylka" className="hover:text-white transition-colors">
+              <Link href="/#wysylka" className="inline-flex min-h-11 items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
                 Naprawa wysyłkowa (Paczkomat)
               </Link>
             </li>
             <li>
               <a
                 href="mailto:kontakt@technik-serwisu.pl"
-                className="hover:text-white transition-colors"
+                className="inline-flex min-h-11 items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -61,7 +57,7 @@ export default function Footer() {
                 href="https://www.facebook.com/serwistechnikserwisu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#ffb800] transition-colors font-medium"
+                className="inline-flex min-h-11 items-center hover:text-[#ffb800] transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Facebook
               </a>
@@ -69,7 +65,7 @@ export default function Footer() {
                 href="https://www.tiktok.com/@technikserwisupm"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#ffb800] transition-colors font-medium"
+                className="inline-flex min-h-11 items-center hover:text-[#ffb800] transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 TikTok
               </a>
@@ -79,21 +75,20 @@ export default function Footer() {
 
         {/* Column 3: DYNAMIC SERVICE AREA BASED ON GEOLOCATION */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <h4 className="text-[#ffb800] font-bold mb-4 uppercase tracking-wider">Zasięg Działania</h4>
+          <h2 className="text-[#ffb800] font-bold mb-4 uppercase tracking-wider">Zasięg Działania</h2>
           <p className="text-sm leading-relaxed max-w-[280px]">
             {isWithinRange ? (
               <>
                 Serwis mobilny z dojazdem:{" "}
                 <strong className="text-white">
-                  Obsługujemy miejscowość {userCity} oraz całą okolicę do 100 km od Stargardu
+                  Obsługujemy miejscowość {userCity} i pobliskie trasy
                 </strong>
                 .
               </>
             ) : (
               <>
                 Serwis mobilny z dojazdem:{" "}
-                <strong className="text-white">Stargard i okolice w promieniu do 100 km</strong> (Szczecin, Pyrzyce,
-                Choszczno i inne).
+                <strong className="text-white">Stargard oraz trasy w woj. zachodniopomorskim i lubuskim</strong>.
               </>
             )}
           </p>

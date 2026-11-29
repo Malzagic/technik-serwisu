@@ -12,10 +12,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/api/", // Protect internal API routes (like geolocation or contact forms)
-          "/_next/", // Block Next.js build assets from redundant indexing
-        ],
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

@@ -18,7 +18,7 @@ export default function ShippingModal({ isOpen, onClose }: { isOpen: boolean; on
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-md"
+            className="fixed inset-0 bg-black/75"
           />
 
           {/* Modal container - perfectly centered */}
@@ -27,12 +27,12 @@ export default function ShippingModal({ isOpen, onClose }: { isOpen: boolean; on
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: "spring", stiffness: 360, damping: 30 }}
-            className="relative w-full max-w-lg z-10 p-6 sm:p-8 bg-[#11151a]/90 border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.75)] overflow-y-auto max-h-[88vh] rounded-3xl backdrop-blur-2xl"
+            className="relative z-10 max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/10 bg-[#11151a]/95 p-6 shadow-[0_25px_60px_rgba(0,0,0,0.75)] sm:p-8"
           >
             <div className="pointer-events-none absolute -top-px left-12 right-12 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" />
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+              className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-xl text-gray-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Zamknij okno"
             >
               <X size={22} />

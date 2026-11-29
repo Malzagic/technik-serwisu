@@ -80,7 +80,7 @@ export default function MobileBottomNav() {
     <>
       <nav
         aria-label="Dolna nawigacja mobilna"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0B0D0C]/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(0,0,0,0.6)] backdrop-blur-lg lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0B0D0C]/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(0,0,0,0.6)] backdrop-blur-sm lg:hidden"
       >
         <div className="grid grid-cols-5 px-2 pt-2">
           {links.map(({ href, label, icon: Icon }) => {
@@ -91,7 +91,7 @@ export default function MobileBottomNav() {
                 href={href}
                 onClick={() => setClickedHref(href)}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium transition-colors ${
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                   isActive ? "text-amber-400" : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -111,7 +111,7 @@ export default function MobileBottomNav() {
           <button
             type="button"
             onClick={() => setIsContactModalOpen(true)}
-            className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium text-amber-400 transition-colors hover:text-amber-300"
+            className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium text-amber-400 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <PhoneCall size={19} />
             <span className="whitespace-nowrap">Zgłoś</span>

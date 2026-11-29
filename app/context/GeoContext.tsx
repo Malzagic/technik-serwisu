@@ -87,8 +87,6 @@ export function GeoProvider({ children }: { children: ReactNode }) {
     detectUserLocation();
   }, []);
 
-  console.log("GeoContext State:", { userCity, isWithinRange, isLoading });
-
   return <GeoContext.Provider value={{ userCity, isWithinRange, isLoading }}>{children}</GeoContext.Provider>;
 }
 

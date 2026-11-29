@@ -17,6 +17,8 @@ import {
 import Link from "next/link";
 import AudienceFilter from "./AudienceFilter";
 import { useAudience } from "@/app/context/AudienceContext";
+import DataSafetyNotice from "./DataSafetyNotice";
+import RepairServicesGrid from "./RepairServicesGrid";
 
 const B2B_TRACK = [
   {
@@ -60,7 +62,7 @@ const SERVICE_TRACK = [
   {
     icon: PackageCheck,
     title: "Mobilnie i Paczkomat",
-    text: "Dojazd do 100 km lub wysyłka urządzenia Paczkomatem STS13M.",
+    text: "Wizyty mobilne i sprawna obsługa wysyłkowa w całej Polsce.",
   },
 ];
 
@@ -127,13 +129,6 @@ export default function DualTrackOffer() {
             </linearGradient>
           </defs>
           <path d="M600 8 C600 72 600 42 600 82" fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="3" />
-          <motion.path
-            d="M600 8 C600 72 600 42 600 82"
-            fill="none"
-            stroke="url(#splitAmber)"
-            strokeWidth="3"
-            style={{ pathLength: progress }}
-          />
           <path d="M600 82 C590 138 360 82 300 160" fill="none" stroke="rgba(255,184,0,.22)" strokeWidth="3" />
           <path d="M600 82 C610 138 840 82 900 160" fill="none" stroke="rgba(45,212,191,.22)" strokeWidth="3" />
         </svg>
@@ -150,12 +145,12 @@ export default function DualTrackOffer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             <motion.div
               layout
               id="b2b"
               aria-current={b2bActive ? "true" : undefined}
-              className={`relative rounded-[28px] border border-[#ffb800]/12 bg-white/[0.025] p-5 backdrop-blur-xl transition-all duration-300 sm:p-7 ${
+              className={`relative flex h-full flex-col justify-between rounded-[28px] border border-[#ffb800]/12 bg-white/[0.025] p-5 backdrop-blur-none transition-[opacity,transform] duration-300 sm:p-7 sm:backdrop-blur-sm ${
                 serviceActive ? "hidden md:block md:scale-[0.99] md:opacity-[0.35] md:grayscale-[50%] md:hover:opacity-75" : "block"
               } ${b2bActive ? "ring-1 ring-amber-400/40" : ""}`}
             >
@@ -189,14 +184,14 @@ export default function DualTrackOffer() {
                     <article
                       key={item.title}
                       data-track-node={`b2b-${index}`}
-                      className={`relative rounded-2xl border p-5 transition-all duration-500 ${
+                      className={`relative rounded-2xl border p-5 ${
                         active
                           ? "border-[#ffb800]/40 bg-[#ffb800]/[0.07] shadow-[0_16px_36px_-24px_rgba(255,184,0,0.7)]"
                           : "border-white/[0.07] bg-black/20"
                       }`}
                     >
                       <span
-                        className={`absolute -left-6 top-6 h-3 w-3 rounded-full border-2 border-[#141414] transition-colors sm:-left-8 ${
+                        className={`absolute -left-6 top-6 h-3 w-3 rounded-full border-2 border-[#141414] sm:-left-8 ${
                           active ? "bg-[#ffb800] shadow-[0_0_18px_#ffb800]" : "bg-[#8d6a12]"
                         }`}
                       />
@@ -214,7 +209,7 @@ export default function DualTrackOffer() {
 
               <Link
                 href="/it-dla-firm"
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#ffb800] px-5 py-3 text-xs font-black uppercase tracking-wider text-black transition-colors hover:bg-white"
+                className="mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#ffb800] px-5 py-3 text-xs font-black uppercase tracking-wider text-black transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Oferta B2B <ArrowUpRight size={15} />
               </Link>
@@ -224,7 +219,7 @@ export default function DualTrackOffer() {
               layout
               id="serwis"
               aria-current={serviceActive ? "true" : undefined}
-              className={`relative rounded-[28px] border border-[#2dd4bf]/12 bg-white/[0.025] p-5 backdrop-blur-xl transition-all duration-300 sm:p-7 ${
+              className={`relative flex h-full flex-col justify-between rounded-[28px] border border-[#2dd4bf]/12 bg-white/[0.025] p-5 backdrop-blur-none transition-[opacity,transform] duration-300 sm:p-7 sm:backdrop-blur-sm ${
                 b2bActive ? "hidden md:block md:scale-[0.99] md:opacity-[0.35] md:grayscale-[50%] md:hover:opacity-75" : "block"
               } ${serviceActive ? "ring-1 ring-emerald-400/40" : ""}`}
             >
@@ -246,6 +241,10 @@ export default function DualTrackOffer() {
                 </div>
               </div>
 
+              <div className="mb-6">
+                <DataSafetyNotice compact />
+              </div>
+
               <div className="relative space-y-5 pl-6 before:absolute before:bottom-8 before:left-[9px] before:top-8 before:w-px before:bg-[#2dd4bf]/25 sm:pl-8">
                 <motion.div
                   className="absolute left-[9px] top-8 w-px origin-top bg-gradient-to-b from-[#2dd4bf] to-[#2dd4bf]/20"
@@ -258,14 +257,14 @@ export default function DualTrackOffer() {
                     <article
                       key={item.title}
                       data-track-node={`service-${index}`}
-                      className={`relative rounded-2xl border p-5 transition-all duration-500 ${
+                      className={`relative rounded-2xl border p-5 ${
                         active
                           ? "border-[#2dd4bf]/40 bg-[#2dd4bf]/[0.07] shadow-[0_16px_36px_-24px_rgba(45,212,191,0.7)]"
                           : "border-white/[0.07] bg-black/20"
                       }`}
                     >
                       <span
-                        className={`absolute -left-6 top-6 h-3 w-3 rounded-full border-2 border-[#141414] transition-colors sm:-left-8 ${
+                        className={`absolute -left-6 top-6 h-3 w-3 rounded-full border-2 border-[#141414] sm:-left-8 ${
                           active ? "bg-[#2dd4bf] shadow-[0_0_18px_#2dd4bf]" : "bg-[#1f7167]"
                         }`}
                       />
@@ -283,12 +282,13 @@ export default function DualTrackOffer() {
 
               <Link
                 href="/cennik"
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#2dd4bf]/40 bg-[#2dd4bf]/10 px-5 py-3 text-xs font-black uppercase tracking-wider text-[#2dd4bf] transition-colors hover:bg-[#2dd4bf] hover:text-black"
+                className="mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#2dd4bf]/40 bg-transparent px-5 py-3 text-xs font-black uppercase tracking-wider text-[#2dd4bf] transition-colors hover:bg-[#2dd4bf]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf]"
               >
                 Wycena naprawy <ArrowUpRight size={15} />
               </Link>
             </motion.div>
         </div>
+        <RepairServicesGrid />
       </div>
     </section>
   );

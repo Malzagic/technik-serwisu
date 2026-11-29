@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Cpu, MapPin, PhoneCall, Search, Wrench, X } from "lucide-react";
 import ContactModal from "../ContactModal";
 import type { PricingItem } from "../../types/pricing";
 
 interface PricingSearchProps {
   initialItems: PricingItem[];
+  initialQuery?: string;
 }
 
 const CATEGORIES = [
@@ -39,8 +39,8 @@ function inferCategory(item: PricingItem): string {
   return "Inne";
 }
 
-export function PricingSearch({ initialItems }: PricingSearchProps) {
-  const [searchTerm, setSearchTerm] = useState("");
+export function PricingSearch({ initialItems, initialQuery = "" }: PricingSearchProps) {
+  const [searchTerm, setSearchTerm] = useState(initialQuery);
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("Wszystkie");
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
@@ -71,7 +71,7 @@ export function PricingSearch({ initialItems }: PricingSearchProps) {
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-5">
-      <div className="relative rounded-[24px] border border-white/10 bg-white/[0.035] p-3 backdrop-blur-2xl">
+      <div className="relative rounded-[24px] border border-white/10 bg-[#111413]/95 p-3 backdrop-blur-none sm:backdrop-blur-sm">
         <div className="pointer-events-none absolute -top-px left-12 right-12 h-px bg-gradient-to-r from-transparent via-[#ffb800]/50 to-transparent" />
         <div className="relative">
           <label htmlFor="pricing-search" className="sr-only">
@@ -88,14 +88,14 @@ export function PricingSearch({ initialItems }: PricingSearchProps) {
             value={searchTerm}
             onChange={event => setSearchTerm(event.target.value)}
             placeholder="Szukaj modelu, usługi, słowa kluczowego lub części..."
-            className="w-full rounded-2xl border border-white/[0.08] bg-black/40 py-4 pl-12 pr-12 text-sm text-white outline-none placeholder:text-neutral-500 focus:border-[#ffb800]/50 focus:ring-1 focus:ring-[#ffb800]/30"
+            className="min-h-11 w-full rounded-2xl border border-white/[0.08] bg-black/40 py-4 pl-12 pr-12 text-sm text-white outline-none placeholder:text-neutral-500 focus:border-[#ffb800]/50 focus:ring-1 focus:ring-[#ffb800]/30"
           />
           {searchTerm.length > 0 && (
             <button
               type="button"
               aria-label="Wyczyść wyszukiwanie"
               onClick={() => setSearchTerm("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+              className="absolute right-3 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               <X size={16} />
             </button>
@@ -113,7 +113,7 @@ export function PricingSearch({ initialItems }: PricingSearchProps) {
               type="button"
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
-              className={`shrink-0 rounded-xl border px-3 py-2 text-[10px] font-bold uppercase tracking-wide transition-colors ${
+              className={`min-h-11 shrink-0 rounded-xl border px-3 py-2 text-[10px] font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                 category === item
                   ? "border-[#ffb800]/50 bg-[#ffb800] text-black"
                   : "border-white/[0.08] bg-black/20 text-neutral-400 hover:border-white/20 hover:text-white"
@@ -132,9 +132,8 @@ export function PricingSearch({ initialItems }: PricingSearchProps) {
         </span>
       </div>
 
-      <AnimatePresence mode="popLayout">
-        {filteredItems.length > 0 ? (
-          <motion.div layout className="space-y-3">
+      {filteredItems.length > 0 ? (
+          <div className="space-y-3">
             {filteredItems.slice(0, 40).map((item, index) => {
               const isLogisticsItem = /logistyka|dojazd/i.test(item.resolvedCategory);
               const isInfrastructureItem = /infrastruktura|oprogramowanie/i.test(item.resolvedCategory);
@@ -150,14 +149,9 @@ export function PricingSearch({ initialItems }: PricingSearchProps) {
                   : "Podane ceny dotyczą robocizny. Części dobierane indywidualnie: oryginały lub Diagnosable.";
 
               return (
-                <motion.article
-                  layout
+                <article
                   key={`${item.id}-${item.model}-${item.serviceName}-${index}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 350, damping: 30, delay: Math.min(index * 0.025, 0.25) }}
-                  className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors hover:border-[#ffb800]/35 hover:bg-white/[0.04] sm:p-5"
+                  className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 hover:border-[#ffb800]/35 hover:bg-white/[0.04] sm:p-5"
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
@@ -230,16 +224,12 @@ export function PricingSearch({ initialItems }: PricingSearchProps) {
                   <p className="mt-3 border-t border-white/[0.06] pt-3 text-[10px] leading-relaxed text-neutral-500">
                     {footerNote}
                   </p>
-                </motion.article>
+                </article>
               );
             })}
-          </motion.div>
+          </div>
         ) : (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="rounded-[24px] border border-white/[0.08] bg-white/[0.025] px-6 py-14 text-center"
-          >
+          <div className="rounded-[24px] border border-white/[0.08] bg-white/[0.025] px-6 py-14 text-center">
             <Search size={28} className="mx-auto text-[#ffb800]" />
             <h3 className="mt-4 text-sm font-bold uppercase tracking-wider text-white">
               Nie znaleźliśmy tego modelu w standardowym cenniku
@@ -255,21 +245,20 @@ export function PricingSearch({ initialItems }: PricingSearchProps) {
                   setSearchTerm("");
                   setCategory("Wszystkie");
                 }}
-                className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.04] px-4 text-xs font-bold text-zinc-300 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white"
+                className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl border border-white/10 bg-transparent px-4 text-xs font-bold text-zinc-300 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Wyczyść filtry
               </button>
               <button
                 type="button"
                 onClick={() => setIsContactModalOpen(true)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#ffb800] px-4 text-xs font-extrabold text-[#0B0D0C] transition-colors hover:bg-amber-300"
+                className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-400 px-4 text-xs font-extrabold text-[#0B0D0C] transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
               >
                 <PhoneCall size={14} /> Zapytaj o wycenę
               </button>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
       <aside className="mt-8 space-y-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
         <p>
@@ -277,7 +266,7 @@ export function PricingSearch({ initialItems }: PricingSearchProps) {
           <button
             type="button"
             onClick={() => setIsContactModalOpen(true)}
-            className="cursor-pointer appearance-none border-0 bg-transparent p-0 font-semibold text-amber-400 underline underline-offset-4 transition-colors hover:text-amber-300"
+            className="min-h-11 cursor-pointer appearance-none border-0 bg-transparent py-2 font-semibold text-amber-400 underline underline-offset-4 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             Skontaktuj się z nami
           </button>{" "}

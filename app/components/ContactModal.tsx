@@ -3,11 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Phone, Mail, Building2, User, Send, CheckCircle2, Shield, Loader2, Sparkles } from "lucide-react";
+import { X, Building2, User, Send, CheckCircle2, Shield, Loader2, Sparkles } from "lucide-react";
 import ModalPortal from "./ModalPortal";
+import QuickContact from "./QuickContact";
 
 export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  const [showPhone, setShowPhone] = useState(false);
   const [clientType, setClientType] = useState<"b2c" | "b2b">("b2c");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -74,7 +74,7 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
           />
 
           {/* Szklany kontener VisionOS */}
@@ -83,7 +83,7 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="relative bg-[#0d0f12]/95 border border-white/10 p-5 sm:p-7 w-full max-w-lg z-10 rounded-3xl backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-h-[90vh] overflow-y-auto"
+            className="relative z-10 max-h-[90vh] w-full max-w-[700px] overflow-y-auto rounded-3xl border border-white/15 bg-[#0F1211] p-5 shadow-2xl sm:p-7"
           >
             {/* Ambient glow z góry */}
             <div className="pointer-events-none absolute -top-px left-12 right-12 h-px bg-gradient-to-r from-transparent via-[#ffb800]/50 to-transparent" />
@@ -91,7 +91,7 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
             {/* Przycisk zamknięcia */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.04] border border-white/5 text-neutral-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+              className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/5 bg-white/[0.04] text-neutral-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Zamknij okno"
             >
               <X size={18} />
@@ -110,7 +110,7 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
                 <div className="pt-2">
                   <button
                     onClick={handleReset}
-                    className="bg-[#ffb800] text-black font-extrabold px-6 py-2.5 rounded-xl hover:bg-white transition-all text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(255,184,0,0.3)] cursor-pointer"
+                    className="min-h-11 rounded-xl bg-[#ffb800] px-6 py-2.5 font-extrabold text-black shadow-[0_0_20px_rgba(255,184,0,0.3)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer text-xs uppercase tracking-wider"
                   >
                     Zamknij okno
                   </button>
@@ -131,36 +131,8 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
                   </p>
                 </div>
 
-                {/* Szybkie przyciski kontaktu */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
-                  <div
-                    onClick={() => setShowPhone(true)}
-                    onMouseEnter={() => setShowPhone(true)}
-                    className="cursor-pointer"
-                  >
-                    {showPhone ? (
-                      <a
-                        href="tel:+48509820956"
-                        className="flex items-center justify-center gap-2 p-3 bg-black/50 hover:bg-black/70 border border-[#ffb800]/60 text-[#ffb800] text-xs font-bold rounded-xl transition-all shadow-[0_0_15px_rgba(255,184,0,0.15)]"
-                      >
-                        <Phone size={15} />
-                        <span>+48 509 820 956</span>
-                      </a>
-                    ) : (
-                      <div className="flex items-center justify-center gap-2 p-3 bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 text-neutral-300 text-xs font-semibold rounded-xl transition-all">
-                        <Phone size={15} className="text-[#ffb800]" />
-                        <span>Pokaż Telefon</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <a
-                    href="mailto:kontakt@technik-serwisu.pl"
-                    className="flex items-center justify-center gap-2 p-3 bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-white/20 text-neutral-300 text-xs font-semibold rounded-xl transition-all"
-                  >
-                    <Mail size={15} className="text-[#ffb800]" />
-                    <span>Napisz E-mail</span>
-                  </a>
+                <div className="mb-4">
+                  <QuickContact compact />
                 </div>
 
                 {/* Rozdzielacz */}
@@ -173,11 +145,11 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
                 </div>
 
                 {/* Przełącznik profilu klienta z animowanym layoutId */}
-                <div className="flex bg-black/40 p-1 rounded-xl border border-white/10 mb-4 relative">
+                <div className="relative mb-4 flex rounded-xl border border-white/10 bg-black/40 p-1">
                   <button
                     type="button"
                     onClick={() => setClientType("b2c")}
-                    className={`relative flex-1 py-2 text-xs font-bold flex items-center justify-center gap-2 transition-colors z-10 cursor-pointer ${
+                    className={`relative z-10 flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       clientType === "b2c" ? "text-black" : "text-neutral-400 hover:text-white"
                     }`}
                   >
@@ -196,7 +168,7 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
                   <button
                     type="button"
                     onClick={() => setClientType("b2b")}
-                    className={`relative flex-1 py-2 text-xs font-bold flex items-center justify-center gap-2 transition-colors z-10 cursor-pointer ${
+                    className={`relative z-10 flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       clientType === "b2b" ? "text-black" : "text-neutral-400 hover:text-white"
                     }`}
                   >
@@ -215,79 +187,78 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
 
                 {/* Formularz */}
                 <form onSubmit={handleSubmit} className="space-y-3">
-                  <AnimatePresence initial={false}>
-                    {clientType === "b2b" && (
-                      <motion.div
-                        key="company-name"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="overflow-hidden"
-                      >
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                  {clientType === "b2b" && (
+                    <div>
+                      <label htmlFor="contact-company" className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
                         Nazwa Firmy / NIP
                       </label>
                       <input
+                        id="contact-company"
                         type="text"
                         required
                         placeholder="np. Przedsiębiorstwo Sp. z o.o. / 854..."
                         value={formData.companyName}
                         onChange={e => setFormData({ ...formData, companyName: e.target.value })}
-                        className="w-full bg-black/40 border border-white/10 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50 px-3.5 py-2.5 text-xs text-white placeholder-neutral-500 outline-none rounded-xl transition-all"
+                        className="min-h-11 w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50"
                       />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                      <label htmlFor="contact-name" className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
                         Imię i Nazwisko
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
                         placeholder="Jan Kowalski"
                         value={formData.name}
                         onChange={e => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-black/40 border border-white/10 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50 px-3.5 py-2.5 text-xs text-white placeholder-neutral-500 outline-none rounded-xl transition-all"
+                        autoComplete="name"
+                        className="min-h-11 w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                      <label htmlFor="contact-phone" className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
                         Telefon kontaktowy
                       </label>
                       <input
+                        id="contact-phone"
                         type="tel"
                         required
                         placeholder="+48 ___ ___ ___"
                         value={formData.phone}
                         onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-black/40 border border-white/10 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50 px-3.5 py-2.5 text-xs text-white placeholder-neutral-500 outline-none rounded-xl transition-all"
+                        autoComplete="tel"
+                        className="min-h-11 w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                    <label htmlFor="contact-email" className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
                       Adres E-mail
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="kontakt@twojadomena.pl"
                       value={formData.email}
                       onChange={e => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-black/40 border border-white/10 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50 px-3.5 py-2.5 text-xs text-white placeholder-neutral-500 outline-none rounded-xl transition-all"
+                      autoComplete="email"
+                      className="min-h-11 w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                    <label htmlFor="contact-message" className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
                       Opis usterki / Zakres obsługi
                     </label>
                     <textarea
+                      id="contact-message"
                       rows={3}
                       required
                       placeholder={
@@ -297,7 +268,7 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
                       }
                       value={formData.message}
                       onChange={e => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-black/40 border border-white/10 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50 px-3.5 py-2.5 text-xs text-white placeholder-neutral-500 outline-none rounded-xl transition-all resize-none"
+                      className="min-h-20 w-full resize-y rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-[#ffb800]/60 focus:ring-1 focus:ring-[#ffb800]/50"
                     />
                   </div>
 
@@ -313,7 +284,11 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#ffb800] hover:bg-white text-black font-extrabold py-3 px-4 text-xs uppercase tracking-wider transition-all duration-200 rounded-xl flex items-center justify-center gap-2 mt-2 shadow-[0_0_20px_rgba(255,184,0,0.3)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className={`mt-2 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-extrabold uppercase tracking-wider shadow-[0_0_20px_rgba(255,184,0,0.3)] transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 ${
+                      clientType === "b2b"
+                        ? "bg-[#ffb800] text-black hover:bg-white focus-visible:ring-white"
+                        : "bg-emerald-400 text-[#0B0D0C] hover:bg-emerald-300 focus-visible:ring-emerald-300"
+                    }`}
                   >
                     {isSubmitting ? (
                       <>
@@ -332,7 +307,7 @@ export default function ContactModal({ isOpen, onClose }: { isOpen: boolean; onC
                   <Link
                     href="/#wysylka"
                     onClick={onClose}
-                    className="text-[#ffb800] underline underline-offset-2 hover:text-white transition-colors"
+                    className="inline-flex min-h-11 items-center text-[#ffb800] underline underline-offset-2 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
                     Paczkomat InPost
                   </Link>

@@ -1,23 +1,17 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { ArrowRight, Building2, ChevronRight, Laptop, MapPin, ShieldCheck, Star, Truck } from "lucide-react";
 
-import ContactModal from "./components/ContactModal";
+import MobileWorkshop from "./components/MobileWorkshop";
+import QuickContactSection from "./components/QuickContactSection";
+import RegionalRouteBar from "./components/RegionalRouteBar";
+import RoutingDays from "./components/RoutingDays";
+import SocialProofSection from "./components/SocialProofSection";
 import DualTrackOffer from "./components/DualTrackOffer";
 import HowItWorks from "./components/HowItWorks";
-import ReviewGate from "./components/ReviewGate";
-import ShippingModal from "./components/ShippingModal";
-import { useGeo } from "@/app/context/GeoContext";
+import { ContactRequestButton, ReviewRequestButton, ShippingInstructionsButton } from "./components/HomeInteractions";
 
 export default function Home() {
-  const { userCity, isWithinRange } = useGeo();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isShippingOpen, setIsShippingOpen] = useState(false);
-  const [isReviewOpen, setIsReviewOpen] = useState(false);
-
   const reviews = [
     {
       name: "covall1",
@@ -51,18 +45,18 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
           <div className="space-y-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#ffb800]/35 bg-[#222]/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#ffb800] shadow-inner">
-              <MapPin size={14} />
-              {isWithinRange ? `Obsługa lokalna: ${userCity}` : "Obsługa IT lokalnie oraz wysyłkowo w całej Polsce"}
+              <MapPin size={14} aria-hidden="true" />
+              Zachodniopomorskie • Lubuskie
             </div>
 
             <h1 className="max-w-4xl text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Wsparcie IT oraz Mobilny Serwis
-              <span className="mt-2 block text-[#ffb800]">jedna firma. Dwa specjalistyczne tory.</span>
+              Wsparcie IT dla firm
+              <span className="mt-2 block text-[#ffb800]">Mobilny serwis GSM, laptopów{"\u00a0i\u00a0"}konsol.</span>
             </h1>
 
             <p className="max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
-              Rozsądnie dobieramy wsparcie do Twoich potrzeb — stałą opiekę IT i infrastruktury dla firm oraz precyzyjny
-              serwis smartfonów, laptopów i konsol dla klientów indywidualnych.
+              Kompleksowe wsparcie informatyczne dla biznesu oraz szybkie naprawy telefonów, komputerów{"\u00a0i\u00a0"}
+              konsol w{"\u00a0"}wyposażonym warsztacie na kółkach — wygodnie pod Twoim domem lub biurem.
             </p>
 
             <div className="grid gap-3 text-xs font-medium text-neutral-300 sm:grid-cols-3">
@@ -72,25 +66,24 @@ export default function Home() {
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-black/20 px-3 py-3">
                 <Laptop size={16} className="shrink-0 text-[#2dd4bf]" />
-                <span>PC, GSM i konsole</span>
+                <span>PC, telefony i konsole</span>
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-black/20 px-3 py-3">
                 <Truck size={16} className="shrink-0 text-[#ffb800]" />
-                <span>Dojazd lub STS13M</span>
+                <span>Dojazd lub wysyłka</span>
               </div>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-[#ffb800] px-6 py-3.5 text-sm font-extrabold text-black shadow-[0_0_28px_rgba(255,184,0,0.22)] transition-colors hover:bg-white"
+              <ContactRequestButton
+                ariaLabel="Otwórz formularz zgłoszenia"
+                className="flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[#ffb800] px-6 py-3.5 text-sm font-extrabold text-black shadow-[0_0_28px_rgba(255,184,0,0.22)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Zgłoś potrzebę <ChevronRight size={17} />
-              </button>
+              </ContactRequestButton>
               <Link
                 href="/cennik"
-                className="flex items-center justify-center gap-2 rounded-2xl border border-[#2dd4bf]/35 bg-[#2dd4bf]/[0.07] px-6 py-3.5 text-sm font-bold text-[#2dd4bf] transition-colors hover:bg-[#2dd4bf] hover:text-black"
+                className="flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#2dd4bf]/35 bg-transparent px-6 py-3.5 text-sm font-bold text-[#2dd4bf] transition-colors hover:bg-[#2dd4bf]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf]"
               >
                 Sprawdź cennik <ArrowRight size={17} />
               </Link>
@@ -100,15 +93,17 @@ export default function Home() {
           <div className="relative hidden lg:block">
             <div className="relative h-[430px] overflow-hidden rounded-[32px] border border-white/10 bg-[#1c1c1c] shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)]">
               <Image
-                src="/brand-page.png"
-                alt="Warsztat i centrum wsparcia IT Technik-Serwisu"
+                src="/brand-page.webp"
+                alt="Grafika Technik-Serwisu z mikroukładem elektronicznym i ofertą serwisu"
                 fill
-                priority
                 sizes="(max-width: 1024px) 0px, 42vw"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="object-cover opacity-85"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/10" />
-              <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-[#111]/90 p-5 backdrop-blur-xl">
+              <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-[#111]/90 p-5 backdrop-blur-none sm:backdrop-blur-sm">
                 <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#ffb800]">
                   <ShieldCheck size={15} /> Technicznie i odpowiedzialnie
                 </div>
@@ -121,24 +116,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-white/[0.07] bg-[#1c1c1c] px-4 py-3.5 sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 text-xs text-neutral-400 md:flex-row md:items-center">
-          <div className="flex items-center gap-2 text-[#ffb800]">
-            <span className="h-2 w-2 rounded-full bg-[#ffb800]" />
-            <span className="font-bold uppercase tracking-wider">Zasięg do 100 km</span>
-          </div>
-          <p className="text-center font-medium text-neutral-300 md:text-right">
-            Stargard, Szczecin, Pyrzyce, Przelewice, Barlinek, Goleniów i okolice.
-          </p>
-        </div>
-      </section>
+      <RegionalRouteBar />
 
       <DualTrackOffer />
 
       <HowItWorks />
 
+      <MobileWorkshop />
+
+      <SocialProofSection />
+
+      <RoutingDays />
+
       <section id="wysylka" className="scroll-mt-24 px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-[28px] border border-white/10 bg-[#1c1c1c]/90 p-6 backdrop-blur-2xl sm:p-10">
+        <div className="mx-auto max-w-5xl overflow-hidden rounded-[28px] border border-white/10 bg-[#1c1c1c]/90 p-6 backdrop-blur-none sm:p-10 sm:backdrop-blur-sm">
           <div className="mb-7 flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#ffb800]/30 bg-[#ffb800]/10 text-[#ffb800]">
               <Truck size={21} />
@@ -157,13 +148,9 @@ export default function Home() {
               <div className="flex items-center gap-2 font-bold text-[#2dd4bf]">
                 <ShieldCheck size={17} /> Bezpieczne przekazanie i testy
               </div>
-              <button
-                type="button"
-                onClick={() => setIsShippingOpen(true)}
-                className="rounded-2xl border border-[#ffb800]/50 bg-[#ffb800]/10 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#ffb800] transition-colors hover:bg-[#ffb800] hover:text-black"
-              >
+              <ShippingInstructionsButton className="min-h-11 rounded-2xl border border-[#ffb800]/50 bg-transparent px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#ffb800] transition-colors hover:bg-[#ffb800]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb800]">
                 Instrukcja nadania
-              </button>
+              </ShippingInstructionsButton>
             </div>
             <div className="rounded-2xl border border-white/[0.07] bg-black/30 p-5 font-mono text-xs text-neutral-300">
               <p>
@@ -187,7 +174,7 @@ export default function Home() {
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#ffb800]">Opinie klientów</span>
-            <h2 className="mt-2 text-3xl font-extrabold">Zaufali nam firmy i klienci indywidualni</h2>
+            <h2 className="mt-2 text-3xl font-extrabold">Zaufali nam firmy{"\u00a0i\u00a0"}klienci indywidualni</h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {reviews.map(review => (
@@ -205,15 +192,13 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => setIsReviewOpen(true)}
-            className="mx-auto mt-8 flex rounded-2xl border border-[#ffb800] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#ffb800] transition-colors hover:bg-[#ffb800] hover:text-black"
-          >
+          <ReviewRequestButton className="mx-auto mt-8 flex min-h-11 rounded-2xl border border-[#ffb800] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#ffb800] transition-colors hover:bg-[#ffb800] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb800]">
             Dodaj opinię
-          </button>
+          </ReviewRequestButton>
         </div>
       </section>
+
+      <QuickContactSection />
 
       <section id="o-mnie" className="scroll-mt-24 px-4 py-20 sm:px-6 md:py-24">
         <div className="mx-auto max-w-5xl border-l border-[#ffb800]/30 pl-5 sm:pl-8">
@@ -245,18 +230,13 @@ export default function Home() {
               </p>
 
               <blockquote className="border-l-2 border-amber-400 pl-4 italic text-zinc-300">
-                „Wspieram rozwój firm poprzez bezpieczne i niezawodne środowisko IT, a klientom indywidualnym dostarczam
-                pewny, wygodny serwis — z dojazdem pod drzwi w promieniu 100 km lub wygodnie przez Paczkomat z całej
-                Polski.”
+                „Wspieram rozwój firm poprzez bezpieczne i niezawodne IT, a klientom indywidualnym zapewniam wygodny
+                serwis z dojazdem w regionie lub wysyłkowo w całej Polsce.”
               </blockquote>
             </div>
           </div>
         </div>
       </section>
-
-      <ReviewGate isOpen={isReviewOpen} onClose={() => setIsReviewOpen(false)} />
-      <ShippingModal isOpen={isShippingOpen} onClose={() => setIsShippingOpen(false)} />
-      <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </main>
   );
 }

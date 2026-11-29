@@ -1,11 +1,13 @@
 // app/it-dla-firm/page.tsx
-import React from "react";
-import { ShieldCheck, Clock, Server, CheckCircle2, ArrowRight, Building2, Lock, Headphones } from "lucide-react";
+import type { Metadata } from "next";
+import { ShieldCheck, Clock, Server, CheckCircle2, Building2, Lock, Headphones } from "lucide-react";
+import BusinessAuditForm from "../components/BusinessAuditForm";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Outsourcing IT dla Firm | SLA i Bezpieczeństwo - Technik-Serwisu.pl",
   description:
     "Dedykowana obsługa informatyczna dla firm w Stargardzie, Szczecinie i okolicach. Gwarantowane czasy reakcji SLA, ochrona sieci, backup i wsparcie on-site.",
+  alternates: { canonical: "/it-dla-firm" },
 };
 
 export default function B2BPage() {
@@ -34,10 +36,15 @@ export default function B2BPage() {
           </p>
         </div>
 
-        {/* PRICING PACKAGES GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <section aria-labelledby="packages-heading">
+          <h2 id="packages-heading" className="mb-8 text-center text-2xl font-extrabold text-white sm:text-3xl">
+            Pakiety wsparcia IT dla firm
+          </h2>
+
+          {/* PRICING PACKAGES GRID */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           {/* STARTER */}
-          <div className="bg-[#1a1a1a]/80 border border-[#333333] rounded-2xl p-8 flex flex-col justify-between backdrop-blur-xl relative group hover:border-[#555555] transition-all duration-300">
+          <div className="relative flex flex-col justify-between rounded-2xl border border-[#333333] bg-[#1a1a1a]/80 p-8 transition-colors hover:border-[#555555]">
             <div className="space-y-6">
               <div className="space-y-2">
                 <span className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
@@ -80,14 +87,14 @@ export default function B2BPage() {
 
             <a
               href="#audyt-form"
-              className="mt-8 w-full py-3 px-4 bg-[#262626] hover:bg-[#333333] text-white border border-[#444444] rounded-lg text-xs font-extrabold uppercase tracking-wider text-center transition-all duration-200"
+              className="mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[#444444] bg-[#262626] px-4 py-3 text-center text-xs font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-[#333333] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Wybierz Starter
             </a>
           </div>
 
           {/* STANDARD (FEATURED) */}
-          <div className="bg-[#1a1a1a] border-2 border-[#ffb800] rounded-2xl p-8 flex flex-col justify-between backdrop-blur-xl relative shadow-[0_0_30px_rgba(255,184,0,0.15)] transform md:-translate-y-2">
+          <div className="relative flex flex-col justify-between rounded-2xl border-2 border-[#ffb800] bg-[#1a1a1a] p-8 shadow-[0_0_30px_rgba(255,184,0,0.15)] md:-translate-y-2">
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#ffb800] text-black text-[10px] font-black uppercase tracking-widest py-1 px-4 rounded-full shadow-md">
               Rekomendowany Pakiet
             </div>
@@ -140,14 +147,14 @@ export default function B2BPage() {
 
             <a
               href="#audyt-form"
-              className="mt-8 w-full py-3.5 px-4 bg-[#ffb800] hover:bg-white text-black rounded-lg text-xs font-black uppercase tracking-wider text-center transition-all duration-200 shadow-lg"
+              className="mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#ffb800] px-4 py-3.5 text-center text-xs font-black uppercase tracking-wider text-black shadow-lg transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Zamów Pakiet Standard
             </a>
           </div>
 
           {/* PRO */}
-          <div className="bg-[#1a1a1a]/80 border border-[#333333] rounded-2xl p-8 flex flex-col justify-between backdrop-blur-xl relative group hover:border-[#555555] transition-all duration-300">
+          <div className="bg-[#1a1a1a]/80 border border-[#333333] rounded-2xl p-8 flex flex-col justify-between backdrop-blur-none relative group transition-colors hover:border-[#555555] sm:backdrop-blur-sm">
             <div className="space-y-6">
               <div className="space-y-2">
                 <span className="text-xs font-mono text-purple-400 font-bold uppercase tracking-wider">
@@ -155,7 +162,7 @@ export default function B2BPage() {
                 </span>
                 <h3 className="text-2xl font-black uppercase tracking-tight">Infrastruktura</h3>
                 <p className="text-xs text-gray-400 leading-relaxed">
-                  Dla firm z infrastrukturą krytyczną i zakłady (do 10 stanowisk).
+                  Dla firm z infrastrukturą krytyczną i zakładami (do 10 stanowisk).
                 </p>
               </div>
 
@@ -196,52 +203,58 @@ export default function B2BPage() {
 
             <a
               href="#audyt-form"
-              className="mt-8 w-full py-3 px-4 bg-[#262626] hover:bg-[#333333] text-white border border-[#444444] rounded-lg text-xs font-extrabold uppercase tracking-wider text-center transition-all duration-200"
+              className="mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[#444444] bg-[#262626] px-4 py-3 text-center text-xs font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-[#333333] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Wybierz PRO
             </a>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* VALUE PROPOSITION CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-10 border-t border-[#262626]">
-          <div className="bg-[#1a1a1a]/40 border border-[#333333] p-6 rounded-xl space-y-3">
-            <Clock className="text-[#ffb800]" size={24} />
-            <h4 className="text-sm font-extrabold uppercase tracking-wide">Ciągłość Pracy</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Usuwamy usterki zanim przełożą się na przestój w sprzedaży czy produkcji.
-            </p>
-          </div>
+        <section aria-labelledby="value-heading">
+          <h2 id="value-heading" className="mb-8 text-center text-2xl font-extrabold text-white sm:text-3xl">
+            Dlaczego firmy wybierają nas?
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-10 border-t border-[#262626]">
+            <div className="bg-[#1a1a1a]/40 border border-[#333333] p-6 rounded-xl space-y-3">
+              <Clock className="text-[#ffb800]" size={24} />
+              <h3 className="text-sm font-extrabold uppercase tracking-wide">Ciągłość Pracy</h3>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Usuwamy usterki zanim przełożą się na przestój w sprzedaży czy produkcji.
+              </p>
+            </div>
 
-          <div className="bg-[#1a1a1a]/40 border border-[#333333] p-6 rounded-xl space-y-3">
-            <Lock className="text-[#ffb800]" size={24} />
-            <h4 className="text-sm font-extrabold uppercase tracking-wide">Ochrona Danych</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Separujemy kamery i sieć dla gości od komputerów biurowych i księgowości.
-            </p>
-          </div>
+            <div className="bg-[#1a1a1a]/40 border border-[#333333] p-6 rounded-xl space-y-3">
+              <Lock className="text-[#ffb800]" size={24} />
+              <h3 className="text-sm font-extrabold uppercase tracking-wide">Ochrona Danych</h3>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Separujemy kamery i sieć dla gości od komputerów biurowych i księgowości.
+              </p>
+            </div>
 
-          <div className="bg-[#1a1a1a]/40 border border-[#333333] p-6 rounded-xl space-y-3">
-            <Server className="text-[#ffb800]" size={24} />
-            <h4 className="text-sm font-extrabold uppercase tracking-wide">Automatyczny Backup</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Nadzór nad bezpieczną synchronizacją kopii zapasowych w chmurze i serwerach NAS.
-            </p>
-          </div>
+            <div className="bg-[#1a1a1a]/40 border border-[#333333] p-6 rounded-xl space-y-3">
+              <Server className="text-[#ffb800]" size={24} />
+              <h3 className="text-sm font-extrabold uppercase tracking-wide">Automatyczny Backup</h3>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Nadzór nad bezpieczną synchronizacją kopii zapasowych w chmurze i serwerach NAS.
+              </p>
+            </div>
 
-          <div className="bg-[#1a1a1a]/40 border border-[#333333] p-6 rounded-xl space-y-3">
-            <Headphones className="text-[#ffb800]" size={24} />
-            <h4 className="text-sm font-extrabold uppercase tracking-wide">Lokalny Partner</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Szybki dojazd on-site do firm na terenie Stargardu, Szczecina i Pyrzyc.
-            </p>
+            <div className="bg-[#1a1a1a]/40 border border-[#333333] p-6 rounded-xl space-y-3">
+              <Headphones className="text-[#ffb800]" size={24} />
+              <h3 className="text-sm font-extrabold uppercase tracking-wide">Lokalny Partner</h3>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Szybki dojazd on-site do firm na terenie Stargardu, Szczecina i Pyrzyc.
+              </p>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* LEAD MAGNET / AUDIT FORM SECTION */}
         <div
           id="audyt-form"
-          className="bg-gradient-to-r from-[#1a1a1a] to-[#111111] border border-[#ffb800]/40 rounded-2xl p-8 sm:p-12 relative overflow-hidden shadow-2xl"
+          className="scroll-mt-24 bg-gradient-to-r from-[#1a1a1a] to-[#111111] border border-[#ffb800]/40 rounded-2xl p-8 sm:p-12 relative overflow-hidden shadow-2xl"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
@@ -249,9 +262,9 @@ export default function B2BPage() {
                 <ShieldCheck size={16} />
                 <span>BEZPŁATNA WERYFIKACJA INFRASTRUKTURY</span>
               </div>
-              <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
                 ZAMÓW BEZPŁATNY AUDYT IT W TWOJEJ FIRMIE
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
                 Przeanalizujemy bezpieczeństwo Twojej sieci lokalnej, zweryfikujemy poprawność wykonywania kopii
                 zapasowych (Backup) oraz sprawdzimy stan sprzętu w biurze. Bez żadnych zobowiązań.
@@ -259,49 +272,7 @@ export default function B2BPage() {
             </div>
 
             {/* FORM */}
-            <form className="space-y-4 bg-[#111111] p-6 rounded-xl border border-[#333333]">
-              <div>
-                <label className="block text-[11px] font-mono uppercase text-gray-400 mb-1">
-                  Nazwa Firmy / Imię i Nazwisko
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="np. Nazwa Firmy / Jan Kowalski"
-                  className="w-full bg-[#1a1a1a] text-white placeholder-gray-600 px-4 py-3 rounded-lg border border-[#333333] focus:outline-none focus:border-[#ffb800] text-xs font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-mono uppercase text-gray-400 mb-1">
-                  Numer Telefonu Kontaktowego
-                </label>
-                <input
-                  type="tel"
-                  required
-                  placeholder="+48 500 000 000"
-                  className="w-full bg-[#1a1a1a] text-white placeholder-gray-600 px-4 py-3 rounded-lg border border-[#333333] focus:outline-none focus:border-[#ffb800] text-xs font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-mono uppercase text-gray-400 mb-1">Adres E-mail</label>
-                <input
-                  type="email"
-                  required
-                  placeholder="kontakt@twojafirma.pl"
-                  className="w-full bg-[#1a1a1a] text-white placeholder-gray-600 px-4 py-3 rounded-lg border border-[#333333] focus:outline-none focus:border-[#ffb800] text-xs font-medium"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3.5 px-4 bg-[#ffb800] hover:bg-white text-black font-black uppercase tracking-wider text-xs rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-lg"
-              >
-                <span>Zamów Bezpłatny Audyt (0 PLN)</span>
-                <ArrowRight size={16} />
-              </button>
-            </form>
+              <BusinessAuditForm />
           </div>
         </div>
       </div>

@@ -26,12 +26,12 @@ export default function HowItWorks() {
     {
       icon: <FileSearch size={32} />,
       title: "2. Dojazd lub Paczkomat",
-      desc: "Sprzęt odbieramy w zasięgu do 100 km lub przyjmujemy przesyłkę przez Paczkomat STS13M.",
+      desc: "Ustalamy termin mobilnej wizyty albo przyjmujemy urządzenie wysyłkowo przez InPost.",
     },
     {
       icon: <ShieldCheck size={32} />,
       title: "3. Montaż i testy",
-      desc: "Dobieramy części original / Diagnosable, wykonujemy montaż lub lutowanie IC i przeprowadzamy pełne testy.",
+      desc: "Dobieramy części oryginalne lub Diagnosable, wykonujemy montaż albo lutowanie IC i przeprowadzamy testy.",
     },
   ];
   const b2bSteps = [
@@ -58,8 +58,8 @@ export default function HowItWorks() {
     <section className="py-20 px-6 max-w-7xl mx-auto" id="proces">
       <div className="mb-10 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
         <div>
-          <h2 className="text-xs uppercase tracking-widest text-[#ffb800] font-bold mb-2">Przejrzysty Proces</h2>
-          <h3 className="text-3xl font-extrabold border-l-4 border-[#ffb800] pl-4">Jak wygląda współpraca?</h3>
+          <p className="text-xs uppercase tracking-widest text-[#ffb800] font-bold mb-2">Przejrzysty Proces</p>
+          <h2 className="text-3xl font-extrabold border-l-4 border-[#ffb800] pl-4">Jak wygląda współpraca?</h2>
         </div>
         <div
           className="inline-flex w-full items-center rounded-2xl border border-white/10 bg-[#121513] p-1.5 shadow-inner sm:w-auto"
@@ -122,14 +122,14 @@ export default function HowItWorks() {
           {steps.map((step, i) => (
             <div
               key={i}
-              className={`group flex flex-col items-center rounded-2xl border border-white/10 bg-[#202020]/75 p-8 text-center backdrop-blur-xl transition-colors ${accent.card}`}
+              className={`group flex flex-col items-center rounded-2xl border border-white/10 bg-[#202020]/75 p-8 text-center backdrop-blur-none transition-colors sm:backdrop-blur-sm ${accent.card}`}
             >
               <div className={`mb-6 rounded-full border p-4 transition-transform group-hover:scale-110 ${accent.icon}`}>
                 {step.icon}
               </div>
-              <h4 className={`mb-3 text-xl font-bold text-white transition-colors ${accent.heading}`}>
+              <h3 className={`mb-3 text-xl font-bold text-white transition-colors ${accent.heading}`}>
                 {step.title}
-              </h4>
+              </h3>
               <p className="text-sm leading-relaxed text-gray-400">{step.desc}</p>
             </div>
           ))}
