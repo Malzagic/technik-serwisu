@@ -65,6 +65,7 @@ export async function fetchPricingData(): Promise<PricingItem[]> {
       const subcategory = firstText(item, ["podkategoria", "subcategory", "typ"]);
       const keywords = firstText(item, ["slowaKluczowe", "słowaKluczowe", "keywords", "wyszukiwanie"]);
       const description = firstText(item, ["opisTechniczny", "opis", "description"]);
+      const tags = firstText(item, ["Tagi", "tagi", "tags"]);
       return {
         id: typeof item.id === "number" ? item.id : index + 1,
         model,
@@ -73,6 +74,7 @@ export async function fetchPricingData(): Promise<PricingItem[]> {
         subcategory,
         keywords,
         description,
+        tags,
         stationaryPrice: parsePrice(firstValue(item, ["cenaStacjonarna", "cenaRobocizna", "cenaCzysta", "stationaryPrice"], 0)),
         mobilePriceZoneA: parsePrice(firstValue(item, ["cenaMobilnaStrefaA", "cenaMobilna", "mobilePriceZoneA"], 0)),
       };

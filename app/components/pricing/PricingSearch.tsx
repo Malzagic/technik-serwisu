@@ -4,10 +4,12 @@ import { useMemo, useState } from "react";
 import { Cpu, MapPin, PhoneCall, Search, Wrench, X } from "lucide-react";
 import ContactModal from "../ContactModal";
 import type { PricingItem } from "../../types/pricing";
+import { filterPricingItems, inferPricingCategory } from "../../lib/pricingSearch";
 
 interface PricingSearchProps {
   initialItems: PricingItem[];
   initialQuery?: string;
+  initialCategory?: string;
 }
 
 const CATEGORIES = [
@@ -23,50 +25,20 @@ const CATEGORIES = [
   "Logistyka i Dojazd",
 ] as const;
 
-function inferCategory(item: PricingItem): string {
-  if (item.category?.trim()) return item.category.trim();
-  const haystack =
-    `${item.model} ${item.serviceName} ${item.subcategory} ${item.keywords} ${item.description}`.toLowerCase();
-  if (/iphone|apple|ios/.test(haystack)) return "Smartfony - Apple iPhone";
-  if (/samsung|galaxy/.test(haystack)) return "Smartfony - Samsung";
-  if (/xiaomi|poco|redmi/.test(haystack)) return "Smartfony - Xiaomi/POCO";
-  if (/tablet|ipad/.test(haystack)) return "Tablety";
-  if (/ps5|ps4|xbox|switch|console|konsol/.test(haystack)) return "Konsole i Akcesoria";
-  if (/laptop|notebook|pc|komputer/.test(haystack)) return "Laptopy i Komputery";
-  if (/sieć|lan|wifi|nas|backup|b2b|it\b|serwer/.test(haystack)) return "Infrastruktura IT & B2B";
-  if (/dojazd|logist|paczkomat|dostawa/.test(haystack)) return "Logistyka i Dojazd";
-  if (/android|smartfon|telefon|gsm/.test(haystack)) return "Smartfony - Inne Marki";
-  return "Inne";
-}
-
-export function PricingSearch({ initialItems, initialQuery = "" }: PricingSearchProps) {
+export function PricingSearch({ initialItems, initialQuery = "", initialCategory }: PricingSearchProps) {
   const [searchTerm, setSearchTerm] = useState(initialQuery);
-  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("Wszystkie");
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>(
+    () => CATEGORIES.find(candidate => candidate === initialCategory) ?? "Wszystkie",
+  );
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const normalizedItems = useMemo(
-    () => initialItems.map(item => ({ ...item, resolvedCategory: inferCategory(item) })),
+    () => initialItems.map(item => ({ ...item, resolvedCategory: inferPricingCategory(item) })),
     [initialItems],
   );
 
   const filteredItems = useMemo(() => {
-    const query = searchTerm.trim().toLowerCase();
-    return normalizedItems.filter(item => {
-      const categoryMatch = category === "Wszystkie" || item.resolvedCategory === category;
-      if (!categoryMatch) return false;
-      if (!query) return true;
-      const fullText = [
-        item.model,
-        item.serviceName,
-        item.subcategory,
-        item.keywords,
-        item.description,
-        item.resolvedCategory,
-      ]
-        .join(" ")
-        .toLowerCase();
-      return query.split(/\s+/).every(word => fullText.includes(word));
-    });
+    return filterPricingItems(normalizedItems, searchTerm, category);
   }, [category, normalizedItems, searchTerm]);
 
   return (

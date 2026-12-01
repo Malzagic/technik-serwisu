@@ -12,12 +12,13 @@ export const metadata: Metadata = {
 };
 
 interface PricingPageProps {
-  searchParams: Promise<{ q?: string | string[] }>;
+  searchParams: Promise<{ q?: string | string[]; category?: string | string[] }>;
 }
 
 export default async function PricingPage({ searchParams }: PricingPageProps) {
-  const [{ q }, pricingItems] = await Promise.all([searchParams, fetchPricingData()]);
+  const [{ q, category }, pricingItems] = await Promise.all([searchParams, fetchPricingData()]);
   const initialQuery = typeof q === "string" ? q : "";
+  const initialCategory = typeof category === "string" ? category : undefined;
 
   return (
     <main className="min-h-screen bg-[#08090a] text-white pt-32 pb-28 px-4 sm:px-6 relative overflow-hidden font-sans">
@@ -53,7 +54,11 @@ export default async function PricingPage({ searchParams }: PricingPageProps) {
             Cennik usług serwisowych i dojazdów
           </h2>
           <div className="mt-6 sm:mt-8">
-            <PricingSearch initialItems={pricingItems} initialQuery={initialQuery} />
+            <PricingSearch
+              initialItems={pricingItems}
+              initialQuery={initialQuery}
+              initialCategory={initialCategory}
+            />
           </div>
         </section>
 

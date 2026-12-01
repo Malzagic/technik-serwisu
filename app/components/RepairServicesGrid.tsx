@@ -35,28 +35,28 @@ const services = [
     title: "Złącze ładowania, mikrofon i głośnik",
     description:
       "Ładowanie przerywa, a rozmówca Cię nie słyszy? Czyścimy lub wymieniamy złącze, mikrofon albo głośnik.",
-    query: "Złącze ładowania",
+    query: "Złącze i audio",
   },
   {
     icon: Camera,
     title: "Zbite plecy, aparat i przyciski",
     description:
       "Pęknięta obudowa, rozmazane zdjęcia lub niesprawne przyciski? Diagnozujemy i wymieniamy uszkodzone moduły.",
-    query: "Aparat",
+    query: "Obudowa i aparat",
   },
   {
     icon: Laptop,
     title: "Serwis laptopów: matryce, baterie, gniazda",
     description:
       "Wymieniamy matryce, baterie i gniazda USB-C; czyścimy chłodzenie oraz odnawiamy pastę i termopady.",
-    query: "Matryca laptopa",
+    category: "Laptopy i Komputery",
   },
   {
     icon: Gamepad2,
     title: "Konsole PS5 / PS4 / Xbox: HDMI i chłodzenie",
     description:
       "Wymieniamy porty HDMI pod mikroskopem, serwisujemy chłodzenie i konserwujemy PS5, PS4 oraz Xbox.",
-    query: "HDMI PS5",
+    category: "Konsole i Akcesoria",
   },
   {
     icon: Cpu,
@@ -70,7 +70,7 @@ const services = [
     title: "Obsługa IT i sieci dla firm (B2B)",
     description:
       "Projektujemy sieci LAN/Wi-Fi/RACK, wdrażamy Microsoft 365 i zapewniamy outsourcing IT dla zespołów.",
-    query: "Sieci LAN",
+    category: "Infrastruktura IT & B2B",
     isB2B: true,
   },
 ];
@@ -97,7 +97,7 @@ export default function RepairServicesGrid() {
         </div>
 
         <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map(({ icon: Icon, title, description, query, isB2B }) => (
+          {services.map(({ icon: Icon, title, description, query, category, isB2B }) => (
             <article
               key={title}
               className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#111413] p-6 pb-6 transition-colors hover:border-emerald-400/30"
@@ -107,7 +107,11 @@ export default function RepairServicesGrid() {
               <p className="mb-6 flex-1 text-sm leading-relaxed text-zinc-400">{description}</p>
               <div className="mt-auto flex flex-col gap-2.5">
                 <Link
-                  href={`/cennik?q=${encodeURIComponent(query)}`}
+                  href={
+                    category
+                      ? `/cennik?category=${encodeURIComponent(category)}`
+                      : `/cennik?q=${encodeURIComponent(query ?? "")}`
+                  }
                   className="inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-transparent px-4 py-2.5 text-xs font-semibold text-neutral-200 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-sm"
                 >
                   Sprawdź w cenniku

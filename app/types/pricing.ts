@@ -8,6 +8,9 @@ export interface RawPricingItem {
   podkategoria?: string;
   slowaKluczowe?: string;
   opisTechniczny?: string;
+  Tagi?: string;
+  tagi?: string;
+  tags?: string;
   [key: string]: unknown;
 }
 
@@ -21,6 +24,7 @@ export interface PricingItem {
   subcategory: string;
   keywords: string;
   description: string;
+  tags: string;
 }
 
 export type ShippingZone = "STATIONARY" | "ZONE_A" | "ZONE_B";
