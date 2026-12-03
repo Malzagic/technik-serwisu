@@ -1,39 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, ChevronRight, Laptop, MapPin, ShieldCheck, Star, Truck } from "lucide-react";
+import { ArrowRight, Building2, ChevronRight, Laptop, MapPin, ShieldCheck, Truck } from "lucide-react";
 
 import MobileWorkshop from "./components/MobileWorkshop";
 import QuickContactSection from "./components/QuickContactSection";
 import RegionalRouteBar from "./components/RegionalRouteBar";
 import RoutingDays from "./components/RoutingDays";
 import SocialProofSection from "./components/SocialProofSection";
+import ReviewsCarousel from "./components/ReviewsCarousel";
 import DualTrackOffer from "./components/DualTrackOffer";
 import HowItWorks from "./components/HowItWorks";
-import { ContactRequestButton, ReviewRequestButton, ShippingInstructionsButton } from "./components/HomeInteractions";
+import { ContactRequestButton, ShippingInstructionsButton } from "./components/HomeInteractions";
 
 export default function Home() {
-  const reviews = [
-    {
-      name: "covall1",
-      opinion: "Polecam, naprawa sprzętu DeWalt oraz serwis techniczny na najwyższym poziomie.",
-      rating: 5,
-      type: "Klient Indywidualny",
-    },
-    {
-      name: "Marcin Puzerewski",
-      opinion:
-        "Ekspresowa naprawa adaptera Wi-Fi. Odbiór i zwrot pod drzwi. Bardzo dobre ceny i profesjonalna obsługa.",
-      rating: 5,
-      type: "Klient Indywidualny",
-    },
-    {
-      name: "Adam Czerwiński",
-      opinion: "Super wykonana praca i szybko. Polecam",
-      rating: 5,
-      type: "Klient Indywidualny",
-    },
-  ];
-
   return (
     <main
       id="start"
@@ -176,25 +155,7 @@ export default function Home() {
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#ffb800]">Opinie klientów</span>
             <h2 className="mt-2 text-3xl font-extrabold">Zaufali nam firmy{"\u00a0i\u00a0"}klienci indywidualni</h2>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {reviews.map(review => (
-              <article key={review.name} className="rounded-2xl border border-white/[0.07] bg-[#1c1c1c] p-6">
-                <div className="flex justify-between gap-3">
-                  <div className="flex text-[#ffb800]">
-                    {[...Array(review.rating)].map((_, index) => (
-                      <Star key={index} size={15} fill="currentColor" />
-                    ))}
-                  </div>
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-[#ffb800]">{review.type}</span>
-                </div>
-                <p className="mt-5 text-sm italic leading-relaxed text-neutral-300">&quot;{review.opinion}&quot;</p>
-                <p className="mt-5 text-xs font-bold uppercase tracking-wider text-white">— {review.name}</p>
-              </article>
-            ))}
-          </div>
-          <ReviewRequestButton className="mx-auto mt-8 flex min-h-11 rounded-2xl border border-[#ffb800] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#ffb800] transition-colors hover:bg-[#ffb800] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb800]">
-            Dodaj opinię
-          </ReviewRequestButton>
+          <ReviewsCarousel />
         </div>
       </section>
 
